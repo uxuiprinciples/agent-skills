@@ -1,6 +1,6 @@
 ---
 name: vibe-coding-advisor
-version: 1.0.0
+version: 1.0.1
 description: Inject UX principle context into your AI coding session before generating components. Maps component types (forms, tables, dashboards, navigation, checkout, etc.) to relevant UX principles, fetches their vibeCodingPrompts, and returns an assembled context block ready to paste into Cursor, Claude Code, Windsurf, or any AI coding tool. API key optional — enriched prompts with research citations require uxuiprinciples.com API Access.
 author: uxuiprinciples
 homepage: https://uxuiprinciples.com
@@ -177,7 +177,7 @@ Return exactly this structure. No prose before or after.
     "Second rule."
   ],
   "api_enriched": true,
-  "api_note": "null or 'Install the uxuiprinciples API key for vibeCodingPrompts with research citations and component-specific implementation requirements. See uxuiprinciples.com/en/checkout'"
+  "api_note": "null or 'Install the uxuiprinciples API key for vibeCodingPrompts with research citations and component-specific implementation requirements. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=vibe-coding-advisor'"
 }
 ```
 
@@ -313,7 +313,7 @@ Building a settings page for a SaaS app. Users can manage their account, notific
     "Group related settings. Cognitive grouping reduces scanning load. Max 5-7 settings per group before adding a sub-section header."
   ],
   "api_enriched": false,
-  "api_note": "Install the uxuiprinciples API key for vibeCodingPrompts with research citations and component-specific implementation requirements. See uxuiprinciples.com/en/checkout"
+  "api_note": "Install the uxuiprinciples API key for vibeCodingPrompts with research citations and component-specific implementation requirements. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=vibe-coding-advisor"
 }
 ```
 

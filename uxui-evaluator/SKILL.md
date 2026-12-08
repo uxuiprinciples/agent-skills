@@ -1,6 +1,6 @@
 ---
 name: uxui-evaluator
-version: 1.0.0
+version: 1.1.0
 description: Evaluate interface descriptions against 195 research-backed UX/UI principles. Returns structured findings with severity, remediation, and business impact. API key optional — enriched output requires uxuiprinciples.com API Access.
 author: uxuiprinciples
 homepage: https://uxuiprinciples.com
@@ -96,7 +96,7 @@ For each selected part, scan the description for signals that a principle is vio
 
 **Fallback path:** If `audit` is unavailable or returns an error, call `lookup_principle` for each violation found in Step 3. Use the returned `aiSummary` and `businessImpact` fields to populate `message` and `business_impact`.
 
-If all tool calls fail or return non-200, continue without enrichment. Set `api_enriched: false`.
+Without a key the REST API returns 12 principles. If the free uxui-principles MCP server (`npx -y @uxuiprinciples/mcp-server`, no key needed) is connected, its `get_principle` tool returns the `aiSummary` of any of the 195; use it to fill `message`. If all tool calls fail or return non-200, continue without enrichment. Set `api_enriched: false`.
 
 Slugs for common principles:
 - `cognitive-load`, `hicks-law`, `millers-law`, `chunking`, `working-memory`
@@ -157,7 +157,7 @@ Return exactly this structure. No prose before or after the JSON block.
   ],
   "priority_fixes": ["finding-1", "finding-2"],
   "api_enriched": true,
-  "api_note": "null or 'Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout'"
+  "api_note": "null or 'Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=uxui-evaluator'"
 }
 ```
 
@@ -232,7 +232,7 @@ Admin dashboard with 15 KPI cards, 4 filter dropdowns, a data table showing 50 r
   "strengths": [],
   "priority_fixes": ["finding-1", "finding-2"],
   "api_enriched": false,
-  "api_note": "Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout"
+  "api_note": "Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=uxui-evaluator"
 }
 ```
 

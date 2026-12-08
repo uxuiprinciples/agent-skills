@@ -23,7 +23,7 @@ Each skill runs on LLM inference alone. Add a `UXUI_API_KEY` to unlock enriched 
 | [uxui-evaluator](./uxui-evaluator/SKILL.md) | Evaluate interfaces against 195 research-backed UX/UI principles | Optional |
 | [interface-auditor](./interface-auditor/SKILL.md) | Detect UX antipatterns using the smell taxonomy | Optional |
 | [ai-interface-reviewer](./ai-interface-reviewer/SKILL.md) | Audit AI/LLM interfaces against the Part V taxonomy (61 principles) | Optional |
-| [flow-checker](./flow-checker/SKILL.md) | Run preflight/postflight checklists against UX flows | Required (pro) |
+| [flow-checker](./flow-checker/SKILL.md) | Run preflight/postflight checklists against 12 UX flows | Optional (pro key, or the free MCP server) |
 | [vibe-coding-advisor](./vibe-coding-advisor/SKILL.md) | Inject UX context into AI coding sessions before generating components | Optional |
 
 ---

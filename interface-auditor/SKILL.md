@@ -1,6 +1,6 @@
 ---
 name: interface-auditor
-version: 1.0.0
+version: 1.1.0
 description: Detect UX antipatterns (smells) in interface descriptions using the uxuiprinciples smell taxonomy. Returns structured findings with matched symptoms, severity, and step-by-step remediation recipes. API key optional — full remediation recipes require uxuiprinciples.com API Access.
 author: uxuiprinciples
 homepage: https://uxuiprinciples.com
@@ -118,7 +118,7 @@ For each suspected category, call `list_smells` with the category name. Review r
 
 Then for each matched smell, call `lookup_smell` with the smell ID to get the full recipe.
 
-If `UXUI_API_KEY` is not set, or if calls return non-200 status, continue with internal taxonomy knowledge. Set `api_enriched: false`.
+If `UXUI_API_KEY` is not set, or if calls return non-200 status, use the free uxui-principles MCP server (`npx -y @uxuiprinciples/mcp-server`, no key needed) when it is connected: `detect_smell` matches a description to smells and `get_smell` returns the full recipe; set `api_enriched: true`. Otherwise continue with internal taxonomy knowledge. Set `api_enriched: false`.
 
 ### Step 4: Match Symptoms
 
@@ -179,7 +179,7 @@ Return exactly this structure. No prose before or after the JSON block.
   ],
   "priority_order": ["overloaded-screen", "form-graveyard"],
   "api_enriched": true,
-  "api_note": "null or 'Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout'"
+  "api_note": "null or 'Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=interface-auditor'"
 }
 ```
 
@@ -272,7 +272,7 @@ Registration form asking for: first name, last name, email, password, phone numb
   "clean_areas": [],
   "priority_order": ["form-graveyard"],
   "api_enriched": false,
-  "api_note": "Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout"
+  "api_note": "Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=interface-auditor"
 }
 ```
 
@@ -315,7 +315,7 @@ Mobile app with a bottom navigation bar showing 4 icons only: no labels under th
   ],
   "priority_order": ["mystery-navigation"],
   "api_enriched": false,
-  "api_note": "Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout"
+  "api_note": "Install the uxuiprinciples API key for full remediation recipes, time estimates, and AI refactor prompts. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=interface-auditor"
 }
 ```
 

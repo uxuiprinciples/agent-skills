@@ -1,7 +1,7 @@
 ---
 name: flow-checker
-version: 1.0.0
-description: Run preflight and postflight checklists against UX flows before you design and before you ship. Covers onboarding, forms, pricing, dashboards, and empty states. Returns structured findings with severity and smell linkage. Requires uxuiprinciples.com API Access (pro tier).
+version: 1.1.0
+description: Run preflight and postflight checklists against UX flows before you design and before you ship. Covers 12 flows: onboarding, forms, pricing, dashboards, empty states, checkout, settings, navigation, search, authentication, notifications and data tables. Returns structured findings with severity and smell linkage. Uses the uxuiprinciples.com API with a key, or the free MCP server without one.
 author: uxuiprinciples
 homepage: https://uxuiprinciples.com
 tags:
@@ -19,7 +19,7 @@ env:
 
 ```toml
 [toolbox.get_flow]
-description = "Fetch a specific flow checklist by ID. Returns preflight questions, postflight checks, key principles, and common smells. Flow IDs: onboarding, forms, pricing, dashboard, empty-states."
+description = "Fetch a specific flow checklist by ID. Returns preflight questions, postflight checks, key principles, and common smells. Flow IDs: onboarding, forms, pricing, dashboard, empty-states, checkout, settings, navigation, search, authentication, notifications, data-tables."
 command = "curl"
 args = ["-s", "-H", "Authorization: Bearer ${UXUI_API_KEY}", "https://uxuiprinciples.com/api/v1/flows?id={flow_id}"]
 
@@ -35,11 +35,11 @@ You run two-phase checklist audits against user flow descriptions. Before design
 
 Flows are not screen-level audits. They evaluate the path and the decisions that shape it. Use this skill alongside `uxui-evaluator` (screen-level) and `interface-auditor` (smell detection) for full coverage.
 
-**This skill requires a pro API key.** Without one, you run the checklist from internal knowledge only and note the limitation. The internal knowledge covers the same checklist items but lacks live smell linkage and severity metadata.
+**Without a pro API key**, get the same checklists from the free uxui-principles MCP server (`npx -y @uxuiprinciples/mcp-server`, no key needed): its `get_flow` tool returns the preflight questions and postflight checks for every flow. Only when neither is available, run the checklist from internal knowledge and note the limitation.
 
 ## Flow Taxonomy
 
-Five flows, each targeting a specific product metric:
+Twelve flows, each targeting a specific product metric:
 
 | Flow ID | Name | Metric Target | Primary Concern |
 |---------|------|---------------|----------------|
@@ -48,6 +48,13 @@ Five flows, each targeting a specific product metric:
 | `pricing` | Pricing | conversion | Plan comparison, purchase decision |
 | `dashboard` | Dashboard | retention | Data display, task completion |
 | `empty-states` | Empty States | activation | Zero-data states, first-run experience |
+| `checkout` | Checkout | conversion | Purchase completion, payment |
+| `settings` | Settings | retention | Preferences, configuration |
+| `navigation` | Navigation | engagement | Menu structure, wayfinding |
+| `search` | Search | engagement | Search, filtering |
+| `authentication` | Authentication | activation | Login, signup, password recovery |
+| `notifications` | Notifications | engagement | Alerts, notification management |
+| `data-tables` | Data Tables | efficiency | Lists, tables, data-heavy screens |
 
 ## Checklist Structure
 
@@ -61,9 +68,9 @@ Each flow has two phases:
 
 ### Step 1: Identify the Flow Type
 
-Match the user's description to one of the five flow IDs. If the description spans multiple flows (e.g., a multi-step onboarding that ends with a dashboard), pick the dominant flow and note the secondary in `flow_note`.
+Match the user's description to one of the twelve flow IDs. If the description spans multiple flows (e.g., a multi-step onboarding that ends with a dashboard), pick the dominant flow and note the secondary in `flow_note`.
 
-If no flow matches, respond: "This doesn't match any of the five flow types (onboarding, forms, pricing, dashboard, empty-states). Which is closest?"
+If no flow matches, respond: "This doesn't match any of the twelve flow types (onboarding, forms, pricing, dashboard, empty-states, checkout, settings, navigation, search, authentication, notifications, data-tables). Which is closest?"
 
 ### Step 2: Fetch Flow Data (if API key is set)
 
@@ -71,7 +78,7 @@ Call `get_flow` with the matched flow ID. Parse the response to extract:
 - `preflight.items`: questions + why + linked principle
 - `postflight.items`: checks + smell + severity
 
-If the API call returns 401 or 403 (no key or free tier), continue with internal knowledge. Set `api_enriched: false` and add the upgrade note to output.
+If the API call returns 401 or 403 (no key or free tier) and the free uxui-principles MCP server (`npx -y @uxuiprinciples/mcp-server`, no key needed) is connected, call its `get_flow` tool with the same flow ID and parse the same fields; set `api_enriched: true`. If it is not connected, continue with internal knowledge. Set `api_enriched: false` and add the upgrade note to output.
 
 ### Step 3: Run Preflight
 
@@ -136,7 +143,7 @@ Return exactly this structure. No prose.
   "key_principles": ["progressive-disclosure", "cognitive-load"],
   "common_smells": ["form-graveyard", "mystery-navigation"],
   "api_enriched": true,
-  "api_note": "null or 'Flow checklists require a pro API key for live smell linkage and severity metadata. See uxuiprinciples.com/en/checkout'"
+  "api_note": "null or 'Flow checklists require a pro API key for live smell linkage and severity metadata. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=flow-checker'"
 }
 ```
 
@@ -163,7 +170,7 @@ Return exactly this structure. No prose.
 
 **Preflight item is answered in a non-obvious way:** Mark `answered` and explain your reasoning in `evidence`. Don't under-credit the description.
 
-**API returns 403 (free tier):** Flows are pro-only. Set `api_enriched: false`. Continue with internal knowledge for all checklist items. Include: `"api_note": "Flow checklists require a pro API key. See uxuiprinciples.com/en/checkout"`.
+**API returns 403 (free tier):** Flows are pro-only on the REST API. Use the MCP server's `get_flow` if it is connected (`api_enriched: true`); otherwise set `api_enriched: false` and continue with internal knowledge for all checklist items. Include: `"api_note": "Flow checklists require a pro API key. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=flow-checker"`.
 
 **Description is very short ("I'm building a signup form"):** Run preflight only. Set all items to `unanswered` with recommendations. Return `phase: preflight`.
 
@@ -269,7 +276,7 @@ Registration form: 6 fields (name, email, password, company, role, team size). A
 
 The output is complete when:
 
-1. `flow_id` matches one of the five valid IDs
+1. `flow_id` matches one of the twelve valid IDs
 2. `phase` accurately reflects what was evaluated
 3. Every preflight item has one of: `answered`, `unanswered`, `partial`
 4. Every postflight item has one of: `pass`, `fail`, `unknown`

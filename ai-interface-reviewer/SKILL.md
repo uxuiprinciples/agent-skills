@@ -1,6 +1,6 @@
 ---
 name: ai-interface-reviewer
-version: 1.0.0
+version: 1.0.1
 description: Audit AI-powered interfaces against the uxuiprinciples Part V taxonomy — 44 principles covering transparency, trust calibration, human override, consent, agentic workflows, and conversational design. Returns structured findings with severity and remediation. API key optional — enriched output requires uxuiprinciples.com API Access.
 author: uxuiprinciples
 homepage: https://uxuiprinciples.com
@@ -224,7 +224,7 @@ Return exactly this structure. No prose.
   },
   "priority_fixes": ["finding-1"],
   "api_enriched": true,
-  "api_note": "null or 'Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout'"
+  "api_note": "null or 'Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=ai-interface-reviewer'"
 }
 ```
 
@@ -303,7 +303,7 @@ Writing assistant copilot that suggests full sentence completions as you type. S
   },
   "priority_fixes": ["finding-1", "finding-2"],
   "api_enriched": false,
-  "api_note": "Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout"
+  "api_note": "Install the uxuiprinciples API key for enriched findings with citations and business impact data. See uxuiprinciples.com/en/checkout?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=ai-interface-reviewer"
 }
 ```
 
